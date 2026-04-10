@@ -37,6 +37,8 @@
                   <th scope="col" class="sort" data-sort="name">Detailed Description</th>
                   <th scope="col" class="sort" data-sort="budget">Address</th>
                   <th scope="col" class="sort" data-sort="status">Area</th>
+                  <th scope="col" class="sort" data-sort="category">Category</th>
+                  <th scope="col" class="sort" data-sort="severity">Severity</th>
                   <th scope="col" class="sort" data-sort="status">Status</th>
                 </tr>
               </thead>
@@ -57,6 +59,12 @@
                     </td>
                     <td class="budget">
                       {{ complaint.area }}
+                    </td>
+                    <td class="budget">
+                      {{ complaint.category }}
+                    </td>
+                    <td>
+                      <span class="severity-badge severity-{{ complaint.severity }}">Level {{ complaint.severity }}</span>
                     </td>
                     <td>
                       <span class="badge badge-dot mr-4">

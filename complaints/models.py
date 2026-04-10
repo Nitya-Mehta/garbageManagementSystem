@@ -33,6 +33,8 @@ class complaints(models.Model):
     evidence_image = models.ImageField(null=True, blank=True, upload_to="complaint_images/")
     status = models.CharField(choices=status_choices, max_length=10,null=True, blank=True, default='Pending')
     category = models.CharField(max_length=50, null=True, blank=True, default='Uncategorized')
+    severity = models.IntegerField(null=True, blank=True, default=0)
+    reason = models.TextField(max_length=5000, null=True, blank=True, default='')
     changed_by = models.CharField(max_length=100000,null=True,blank=True, default=" ")
 
 

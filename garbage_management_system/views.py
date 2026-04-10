@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.http import HttpResponseNotFound, JsonResponse
 from urllib.parse import urlencode
 from complaints.models import area_master, complaints, feedbacks_master_byUsers, feedbacks_master_byGC
-from .ml_utils import predict_image_category
+from .ml_utils import check_garbage_severity
 
 def register(request):
     if request.method == 'POST':
@@ -195,8 +195,10 @@ def Create_complaint(request,email = None):
         complaint.save()
         
         if complaint.evidence_image:
-            category = predict_image_category(complaint.evidence_image.path)
-            complaint.category = category
+            ai_data = check_garbage_severity(complaint.evidence_image.path)
+            complaint.category = ai_data.get('category', 'Uncategorized')
+            complaint.severity = ai_data.get('severity', 0)
+            complaint.reason = ai_data.get('reason', '')
             complaint.save()
             
         email = request.user.email

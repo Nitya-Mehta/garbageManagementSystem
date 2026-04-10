@@ -6,3 +6,7 @@ pillow==10.2.0
 django-jazzmin
 tensorflow
 numpy
+google-generativeai
+python-dotenv
+pillow-avif-plugin
+pillow-heif

@@ -75,6 +75,23 @@
                                             placeholder="{{complaints.category}}" value="{{complaints.category}}">
                                     </div>
                                 </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="input-severity">Severity Rating</label>
+                                        <div style="padding-top: 10px;">
+                                            <span class="severity-badge severity-{{ complaints.severity }}">Severity {{ complaints.severity }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="input-reason">AI Reason</label>
+                                        <textarea rows="2" class="form-control" readonly
+                                            placeholder="{{complaints.reason}}">{{complaints.reason}}</textarea>
+                                    </div>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-lg-4">
