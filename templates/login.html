@@ -1,0 +1,153 @@
+{% extends 'base-fullscreen.html' %}
+
+{% block title %} Login {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<style>
+  .auth-card {
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    border: none;
+    overflow: hidden;
+  }
+
+  .auth-header {
+    background: linear-gradient(87deg, #024731 0, #097e51 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .auth-header h2 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+
+  .auth-body {
+    padding: 40px;
+  }
+
+  .form-control-custom {
+    border-radius: 10px;
+    padding: 12px 20px;
+    border: 1px solid #e9ecef;
+    background-color: #f8f9fe;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+
+  .form-control-custom:focus {
+    box-shadow: 0 0 0 3px rgba(9, 126, 81, 0.2);
+    border-color: #097e51;
+    background-color: #fff;
+    outline: none;
+  }
+
+  .input-label {
+    font-weight: 600;
+    color: #32325d;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+
+  .btn-auth {
+    background: linear-gradient(87deg, #024731 0, #097e51 100%);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(9, 126, 81, 0.4);
+    transition: all 0.3s;
+    color: white;
+    width: 100%;
+    text-transform: uppercase;
+  }
+
+  .btn-auth:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(9, 126, 81, 0.6);
+    color: white;
+  }
+
+  .auth-footer {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .auth-footer a {
+    color: #097e51;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .auth-footer a:hover {
+    color: #dfb163;
+  }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+<!-- Page content -->
+<div class="container mt--8 pb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+      <div class="card auth-card mt-5">
+        <div class="auth-header">
+          <h2>Welcome Back</h2>
+          <p class="mb-0" style="color: rgba(255,255,255,0.8);">Log in to manage your environment.</p>
+        </div>
+        <div class="auth-body">
+          <form role="form" action="" method="post">
+            {% csrf_token %}
+
+            <div class="form-group mb-4">
+              <label class="input-label" for="email">Email Address</label>
+              <input class="form-control-custom" placeholder="name@example.com" id="email" name="email" type="email"
+                required>
+            </div>
+
+            <div class="form-group mb-4">
+              <label class="input-label" for="password">Password</label>
+              <input class="form-control-custom" id="password" name="password" placeholder="Enter your password"
+                type="password" required>
+            </div>
+
+            <div class="text-center mt-5">
+              <button type="submit" class="btn btn-auth">Sign in</button>
+            </div>
+          </form>
+
+          {% if messages %}
+          <div class="mt-4">
+            {% for message in messages %}
+            <div
+              class="{% if 'success' in message.tags %}alert alert-success{% else %}alert alert-danger text-white{% endif %}"
+              role="alert" style="border-radius: 10px;">
+              <span style="font-size: 0.9rem;"><i class="fas fa-info-circle mr-2"></i> {{ message }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="auth-footer">
+            <p class="text-muted" style="font-size: 0.9rem;">
+              Don't have an account? <a href="{% url 'register' %}">Sign up here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %}{% endblock javascripts %}

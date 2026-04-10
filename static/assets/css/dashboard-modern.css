@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/*--------------------------------------------------------------
+# Dashboard Modern Overrides (Argon v1.2.0)
+--------------------------------------------------------------*/
+
+/* Typography Base */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+.nav-link-text {
+    font-family: 'Inter', sans-serif !important;
+}
+
+body {
+    background-color: #f8f9fa !important;
+}
+
+/* Header Gradient Override */
+.bg-primary {
+    background: linear-gradient(87deg, #024731 0, #097e51 100%) !important;
+}
+
+/* Sidebar / Sidenav Enhancements */
+.navbar-vertical.navbar-expand-xs {
+    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.05) !important;
+    border-right: none !important;
+}
+
+.sidenav .navbar-brand {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+}
+
+.sidenav .navbar-brand-img {
+    max-height: 2.5rem !important;
+}
+
+.nav-link {
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    margin: 5px 15px !important;
+    transition: all 0.3s ease !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: rgba(9, 126, 81, 0.05) !important;
+}
+
+/* Top Navbar Enhancements */
+.navbar-top {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-search-dark .input-group {
+    border: none;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.navbar-search-dark .form-control {
+    color: #fff !important;
+}
+
+.navbar-search-dark .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Dashboard Cards (Stats & Content) Redesign */
+.card {
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease !important;
+    margin-bottom: 30px !important;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03) !important;
+    padding: 1.5rem !important;
+}
+
+.card-body {
+    padding: 1.5rem !important;
+}
+
+/* Stat Card specific tweaks */
+.card-stats .card-body {
+    padding: 1.5rem 1.5rem !important;
+    height: auto !important;
+    /* Allow natural flow */
+    min-height: 120px;
+}
+
+.card-stats .card-title {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    color: #8898aa !important;
+    letter-spacing: 0.5px;
+}
+
+.card-stats .h2 {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #32325d !important;
+    margin-top: 10px;
+}
+
+/* Icon Shapes inside stats cards */
+.icon-shape {
+    width: 3rem !important;
+    height: 3rem !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Form inputs (e.g. Profile editing) */
+.form-control-label {
+    font-weight: 600 !important;
+    color: #525f7f !important;
+    margin-bottom: 0.6rem !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.form-control {
+    border-radius: 8px !important;
+    border: 1px solid #e1e5eb !important;
+    padding: 0.875rem 1rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02) !important;
+    font-size: 0.95rem;
+    color: #32325d !important;
+}
+
+textarea.form-control {
+    min-height: 120px !important;
+}
+
+.form-control:focus {
+    border-color: #097e51 !important;
+    box-shadow: 0 0 0 3px rgba(9, 126, 81, 0.15) !important;
+}
+
+/* Primary Button Overrides */
+.btn-primary,
+.btn-info,
+.btn-default {
+    background-color: #097e51 !important;
+    border-color: #097e51 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 4px 10px rgba(9, 126, 81, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover,
+.btn-info:hover,
+.btn-default:hover {
+    background-color: #076440 !important;
+    border-color: #076440 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(9, 126, 81, 0.4) !important;
+}
+
+/* Tables (Complaints List) */
+.table th {
+    font-weight: 600 !important;
+    color: #8898aa !important;
+    background-color: #f6f9fc !important;
+    border-top: none !important;
+    border-bottom: 1px solid #e9ecef !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+.table td {
+    vertical-align: middle !important;
+    border-bottom: 1px solid #e9ecef !important;
+    color: #525f7f !important;
+    font-weight: 400 !important;
+}
+
+/* Badge Tweaks */
+.badge {
+    padding: 0.45em 0.7em !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+}
+
+.badge-success {
+    background-color: #2dce89 !important;
+}
+
+.badge-warning {
+    background-color: #fb6340 !important;
+}
+
+.badge-danger {
+    background-color: #f5365c !important;
+}
+
+.badge-info {
+    background-color: #11cdef !important;
+}
+
+/*--------------------------------------------------------------
+# Dark Mode Support
+--------------------------------------------------------------*/
+:root {
+    --bg-body-default: #f8f9fa;
+    --bg-card-default: #ffffff;
+    --text-primary-default: #32325d;
+    --text-secondary-default: #525f7f;
+    --border-default: rgba(0, 0, 0, 0.03);
+    --table-header-bg: #f6f9fc;
+}
+
+[data-theme="dark"] {
+    --bg-body-default: #121212;
+    --bg-card-default: #1e1e1e;
+    --text-primary-default: #e0e0e0;
+    --text-secondary-default: #b0b0b0;
+    --border-default: rgba(255, 255, 255, 0.05);
+    --table-header-bg: #2a2a2a;
+}
+
+body[data-theme="dark"] {
+    background-color: var(--bg-body-default) !important;
+}
+
+[data-theme="dark"] .card {
+    background-color: var(--bg-card-default) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="dark"] .card-header {
+    border-bottom: 1px solid var(--border-default) !important;
+}
+
+[data-theme="dark"] .h2,
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: var(--text-primary-default) !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .form-control-label,
+[data-theme="dark"] .table td {
+    color: var(--text-secondary-default) !important;
+}
+
+[data-theme="dark"] .form-control {
+    background-color: #2a2a2a !important;
+    border-color: #333 !important;
+    color: var(--text-primary-default) !important;
+}
+
+[data-theme="dark"] .form-control:focus {
+    background-color: #333 !important;
+}
+
+[data-theme="dark"] .table th {
+    background-color: var(--table-header-bg) !important;
+    border-bottom: 1px solid var(--border-default) !important;
+    color: var(--text-secondary-default) !important;
+}
+
+[data-theme="dark"] .table td {
+    border-bottom: 1px solid var(--border-default) !important;
+}
+
+[data-theme="dark"] .sidenav {
+    background-color: var(--bg-card-default) !important;
+}
+
+[data-theme="dark"] .nav-link-text {
+    color: var(--text-primary-default) !important;
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/*--------------------------------------------------------------
+# Mobile Responsiveness Tweaks
+--------------------------------------------------------------*/
+@media (max-width: 768px) {
+
+    /* Let tables scroll cleanly on mobile */
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .card-body {
+        padding: 1rem !important;
+    }
+
+    .card-header {
+        padding: 1rem !important;
+    }
+
+    /* Adjust main layout padding on top */
+    .header-body {
+        padding-top: 2rem !important;
+    }
+
+    /* Fix search/dark-mode toggle alignment */
+    .navbar-top .navbar-nav {
+        flex-direction: row !important;
+        align-items: center !important;
+    }
+
+    .navbar-top .nav-item {
+        margin-left: 0.5rem;
+    }
+}

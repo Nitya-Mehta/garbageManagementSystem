@@ -1,0 +1,228 @@
+{% extends 'base-fullscreen.html' %}
+
+{% block title %} Register {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<style>
+  .auth-card {
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    border: none;
+    overflow: hidden;
+  }
+
+  .auth-header {
+    background: linear-gradient(87deg, #024731 0, #097e51 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .auth-header h2 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+
+  .auth-body {
+    padding: 40px;
+  }
+
+  .form-control-custom,
+  .form-select-custom {
+    border-radius: 10px;
+    padding: 12px 20px;
+    border: 1px solid #e9ecef;
+    background-color: #f8f9fe;
+    transition: all 0.3s ease;
+    width: 100%;
+    color: #333;
+  }
+
+  .form-control-custom:focus,
+  .form-select-custom:focus {
+    box-shadow: 0 0 0 3px rgba(9, 126, 81, 0.2);
+    border-color: #097e51;
+    background-color: #fff;
+    outline: none;
+  }
+
+  .input-label {
+    font-weight: 600;
+    color: #32325d;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+
+  .btn-auth {
+    background: linear-gradient(87deg, #024731 0, #097e51 100%);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(9, 126, 81, 0.4);
+    transition: all 0.3s;
+    color: white;
+    width: 100%;
+    text-transform: uppercase;
+  }
+
+  .btn-auth:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(9, 126, 81, 0.6);
+    color: white;
+  }
+
+  .auth-footer {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .auth-footer a {
+    color: #097e51;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .auth-footer a:hover {
+    color: #dfb163;
+  }
+
+  /* Radio Buttons Modernization */
+  .custom-radio-group {
+    display: flex;
+    gap: 20px;
+  }
+
+  .custom-radio {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    color: #525f7f;
+  }
+
+  .custom-radio input {
+    margin-right: 8px;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    accent-color: #097e51;
+  }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+<!-- Page content -->
+<div class="container mt--8 pb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+      <div class="card auth-card mt-5">
+        <div class="auth-header">
+          <h2>Create an Account</h2>
+          <p class="mb-0" style="color: rgba(255,255,255,0.8);">Join the GMS platform and make an impact.</p>
+        </div>
+        <div class="auth-body">
+          <form action="" method="post">
+            {% csrf_token %}
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label for="validationCustom01" class="input-label">First Name <span
+                    class="text-danger">*</span></label>
+                <input type="text" class="form-control-custom" id="validationCustom01" name="first_name"
+                  placeholder="John" required minlength="2" maxlength="50">
+              </div>
+              <div class="col-md-6 mb-4">
+                <label for="validationCustom02" class="input-label">Last Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control-custom" id="validationCustom02" name="last_name"
+                  placeholder="Doe" required minlength="2" maxlength="50">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="input-label">Gender <span class="text-danger">*</span></label>
+              <div class="custom-radio-group">
+                <label class="custom-radio">
+                  <input type="radio" name="gender" id="GenderMale" value="MALE" checked required> Male
+                </label>
+                <label class="custom-radio">
+                  <input type="radio" name="gender" id="GenderFemale" value="FEMALE" required> Female
+                </label>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label for="phoneInput" class="input-label">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control-custom" id="phoneInput" name="phone_number"
+                  placeholder="Enter 10-digit number" required pattern="[0-9]{10}"
+                  title="Please enter exactly 10 digits" maxlength="10">
+              </div>
+              <div class="col-md-6 mb-4">
+                <label for="emailInput" class="input-label">Email Address <span class="text-danger">*</span></label>
+                <input type="email" class="form-control-custom" id="emailInput" name="email"
+                  placeholder="name@example.com" required>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="inputPassword6" class="input-label">Password <span class="text-danger">*</span></label>
+              <input type="password" id="inputPassword6" class="form-control-custom" name="password"
+                placeholder="Minimum 6 characters" required minlength="6">
+            </div>
+
+            <div class="mb-4">
+              <label for="inputGroupSelect01" class="input-label">Area (Location) <span
+                  class="text-danger">*</span></label>
+              <select id="inputGroupSelect01" class="form-select-custom" name="area" required>
+                <option value="" disabled selected>Select your area...</option>
+                {% for area in areas %}
+                <option value="{{ area.area_id }}">{{ area.area_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label for="addressInput" class="input-label">Complete Address <span class="text-danger">*</span></label>
+              <textarea class="form-control-custom" id="addressInput" name="address" rows="3"
+                placeholder="Enter your full street address details..." required minlength="5"></textarea>
+            </div>
+
+            <div class="text-center mt-5">
+              <button type="submit" class="btn btn-auth">Create Account</button>
+            </div>
+          </form>
+
+          {% if messages %}
+          <div class="mt-4">
+            {% for message in messages %}
+            <div class="alert alert-danger text-white py-2" role="alert"
+              style="border-radius: 10px; font-size: 0.9rem;">
+              <i class="fas fa-exclamation-circle mr-2"></i> {{ message }}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="auth-footer">
+            <p class="text-muted" style="font-size: 0.9rem;">
+              Already have an account? <a href="{% url 'login' %}">Sign in here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %}{% endblock javascripts %}

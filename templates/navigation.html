@@ -1,0 +1,145 @@
+<nav class="navbar navbar-top navbar-expand navbar-dark bg-primary border-bottom">
+  <div class="container-fluid">
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <!-- Search form -->
+      <form class="navbar-search navbar-search-dark form-inline mr-sm-3" id="navbar-search-main">
+        <div class="form-group mb-0">
+          <div class="input-group input-group-alternative input-group-merge">
+            <div class="input-group-prepend">
+              <span class="input-group-text"><i class="fas fa-search"></i></span>
+            </div>
+            <input class="form-control" id="searchInput" placeholder="Search" type="text">
+          </div>
+        </div>
+        <button type="button" class="close" data-action="search-close" data-target="#navbar-search-main"
+          aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </form>
+      <!-- Navbar links -->
+      <ul class="navbar-nav align-items-center  ml-md-auto ">
+        <li class="nav-item d-xl-none">
+          <!-- Sidenav toggler -->
+          <div class="pr-3 sidenav-toggler sidenav-toggler-dark" data-action="sidenav-pin" data-target="#sidenav-main">
+            <div class="sidenav-toggler-inner">
+              <i class="sidenav-toggler-line"></i>
+              <i class="sidenav-toggler-line"></i>
+              <i class="sidenav-toggler-line"></i>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item d-sm-none">
+          <a class="nav-link" href="#" data-action="search-show" data-target="#navbar-search-main">
+            <i class="ni ni-zoom-split-in"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" id="darkModeToggle" title="Toggle Dark Mode">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+          </a>
+        </li>
+        <ul class="navbar-nav align-items-center  ml-auto ml-md-0 ">
+          <li class="nav-item dropdown">
+            <a class="nav-link pr-0" href="#" role="button" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <div class="media align-items-center">
+                <span class="avatar avatar-sm rounded-circle">
+                  <img alt="Image placeholder" src="{{ MEDIA_URL }}{{ user_profile.profile_image.url }}">
+                </span>
+                <div class="media-body  ml-2  d-none d-lg-block">
+                  <span class="mb-0 text-sm  font-weight-bold">
+                    {{ user.first_name}}
+                  </span>
+                </div>
+              </div>
+            </a>
+            <div class="dropdown-menu  dropdown-menu-right ">
+              <div class="dropdown-header noti-title">
+                <h6 class="text-overflow m-0">Welcome!</h6>
+              </div>
+              <a href="{% if user.role == 'GARBAGE_COLLECTOR' %}{% url 'GC_profile' request.user.email %}{% else %}{% url 'User_profile' request.user.email %}{% endif %}"
+                class="dropdown-item">
+                <i class="ni ni-single-02"></i>
+                <span>My profile </span>
+              </a>
+
+              <div class="dropdown-divider"></div>
+              <a href="{% url 'user_logout' %}" class="dropdown-item">
+                <i class="ni ni-user-run text-red"></i>
+                <span>Logout</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Profile Image URL debug log
+  let a = "{{ MEDIA_URL }}{{ request.user_profile.profile_image.url}}";
+  // console.log(a);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // --- Dark Mode Logic ---
+    const toggleBtn = document.getElementById("darkModeToggle");
+    const toggleIcon = document.getElementById("darkModeIcon");
+    const currentTheme = localStorage.getItem("theme");
+
+    // Set initial theme based on localStorage
+    if (currentTheme === "dark") {
+      document.body.setAttribute("data-theme", "dark");
+      toggleIcon.classList.remove("fa-moon");
+      toggleIcon.classList.add("fa-sun");
+    }
+
+    // Handle click events
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        let theme = document.body.getAttribute("data-theme");
+
+        if (theme === "dark") {
+          document.body.removeAttribute("data-theme");
+          localStorage.setItem("theme", "light");
+          toggleIcon.classList.remove("fa-sun");
+          toggleIcon.classList.add("fa-moon");
+        } else {
+          document.body.setAttribute("data-theme", "dark");
+          localStorage.setItem("theme", "dark");
+          toggleIcon.classList.remove("fa-moon");
+          toggleIcon.classList.add("fa-sun");
+        }
+      });
+    }
+
+    // --- Table Search Logic ---
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+      searchInput.addEventListener("keyup", function () {
+        let filter = searchInput.value.toLowerCase();
+        let tableBodies = document.querySelectorAll("tbody.list");
+
+        tableBodies.forEach(function (tbody) {
+          let rows = tbody.getElementsByTagName("tr");
+          for (let i = 0; i < rows.length; i++) {
+            let textContent = rows[i].textContent || rows[i].innerText;
+            if (textContent.toLowerCase().indexOf(filter) > -1) {
+              rows[i].style.display = "";
+            } else {
+              rows[i].style.display = "none";
+            }
+          }
+        });
+      });
+
+      // Prevent form submission on enter
+      const searchForm = document.getElementById("navbar-search-main");
+      if (searchForm) {
+        searchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+        });
+      }
+    }
+  });
+</script>
